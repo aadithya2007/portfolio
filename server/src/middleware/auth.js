@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken'; import { env } from '../config/env.js'; import { User } from '../models/User.js'; import { ApiError, asyncHandler } from '../utils/api.js';
+export const protect = asyncHandler(async(req,res,next)=>{ const header=req.headers.authorization||''; const token=header.startsWith('Bearer ')?header.slice(7):null; if(!token) throw new ApiError(401,'Authentication required'); const decoded=jwt.verify(token, env.jwtSecret); const user=await User.findById(decoded.id).select('-password'); if(!user) throw new ApiError(401,'Invalid token'); req.user=user; next(); });
+export const adminOnly = (req,res,next) => req.user?.role === 'Admin' ? next() : next(new ApiError(403,'Admin access required'));

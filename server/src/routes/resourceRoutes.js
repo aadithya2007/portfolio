@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { adminOnly, protect } from '../middleware/auth.js';
+export function resourceRoutes(controller){ const router=Router(); router.get('/',controller.list); router.get('/:id',controller.get); router.post('/',protect,adminOnly,controller.create); router.put('/:id',protect,adminOnly,controller.update); router.delete('/:id',protect,adminOnly,controller.remove); return router; }

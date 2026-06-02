@@ -1,0 +1,4 @@
+import jwt from 'jsonwebtoken'; import { env } from '../config/env.js'; import { User } from '../models/User.js'; import { ApiError, asyncHandler } from '../utils/api.js';
+const sign=(user)=>jwt.sign({id:user._id,role:user.role}, env.jwtSecret, {expiresIn:env.jwtExpiresIn});
+export const login=asyncHandler(async(req,res)=>{ const {email,password}=req.body; const user=await User.findOne({email}).select('+password'); if(!user || !(await user.matchPassword(password))) throw new ApiError(401,'Invalid credentials'); res.json({token:sign(user),user:{id:user._id,name:user.name,email:user.email,role:user.role}}); });
+export const bootstrap=asyncHandler(async(req,res)=>{ if(!env.bootstrapKey || req.headers['x-bootstrap-key']!==env.bootstrapKey) throw new ApiError(403,'Bootstrap disabled'); const exists=await User.countDocuments(); if(exists) throw new ApiError(409,'Admin already exists'); const user=await User.create(req.body); res.status(201).json({token:sign(user)}); });

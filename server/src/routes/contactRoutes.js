@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { createMessage, deleteMessage, listMessages, updateMessage } from '../controllers/contactController.js'; import { adminOnly, protect } from '../middleware/auth.js';
+const router=Router(); router.post('/',createMessage); router.get('/',protect,adminOnly,listMessages); router.put('/:id',protect,adminOnly,updateMessage); router.delete('/:id',protect,adminOnly,deleteMessage); export default router;
