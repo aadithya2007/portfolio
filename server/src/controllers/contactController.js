@@ -1,0 +1,5 @@
+import { Message } from '../models/Message.js'; import { asyncHandler, pagination } from '../utils/api.js';
+export const createMessage=asyncHandler(async(req,res)=>{ const message=await Message.create(req.body); res.status(201).json({message:'Message received', id:message._id}); });
+export const listMessages=asyncHandler(async(req,res)=>{ const {page,limit,skip}=pagination(req); const filter={}; if(req.query.search) filter.$or=['name','email','subject','message'].map(f=>({[f]:{$regex:req.query.search,$options:'i'}})); const [items,total]=await Promise.all([Message.find(filter).sort({createdAt:-1}).skip(skip).limit(limit), Message.countDocuments(filter)]); res.json({items,total,page,pages:Math.ceil(total/limit)}); });
+export const updateMessage=asyncHandler(async(req,res)=>res.json(await Message.findByIdAndUpdate(req.params.id, req.body, {new:true})));
+export const deleteMessage=asyncHandler(async(req,res)=>{ await Message.findByIdAndDelete(req.params.id); res.json({message:'Deleted'}); });

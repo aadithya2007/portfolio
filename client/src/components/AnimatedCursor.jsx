@@ -1,0 +1,2 @@
+import { useEffect, useRef } from 'react';
+export default function AnimatedCursor(){ const ref = useRef(null); useEffect(()=>{ const move=(e)=>{ if(ref.current){ ref.current.style.left=`${e.clientX-9}px`; ref.current.style.top=`${e.clientY-9}px`; }}; window.addEventListener('mousemove',move); return()=>window.removeEventListener('mousemove',move);},[]); return <div ref={ref} className="cursor hidden lg:block"/>; }

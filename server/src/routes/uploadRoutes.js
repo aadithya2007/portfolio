@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { upload } from '../config/gridfs.js'; import { deleteFile, getFile, uploadImages } from '../controllers/uploadController.js'; import { adminOnly, protect } from '../middleware/auth.js';
+const router=Router(); router.get('/files/:id',getFile); router.post('/images',protect,adminOnly,upload.array('images',8),uploadImages); router.delete('/files/:id',protect,adminOnly,deleteFile); export default router;

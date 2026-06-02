@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="grid min-h-screen place-items-center bg-warmSkin px-6 text-center text-darkWood"><div><p className="font-serif text-8xl">404</p><a className="text-dustySky" href="/">Return home</a></div></main>}

@@ -1,0 +1,4 @@
+import mongoose from 'mongoose'; import { bucket } from '../config/gridfs.js'; import { ApiError, asyncHandler } from '../utils/api.js';
+export const uploadImages=asyncHandler(async(req,res)=>{ const files=(req.files||[]).map(file=>({ id:file.id, filename:file.filename, contentType:file.contentType || file.mimetype })); res.status(201).json({files}); });
+export const getFile=asyncHandler(async(req,res)=>{ const id=new mongoose.Types.ObjectId(req.params.id); const files=await bucket().find({_id:id}).toArray(); if(!files.length) throw new ApiError(404,'File not found'); res.set('Content-Type', files[0].contentType || 'application/octet-stream'); res.set('Cache-Control','public, max-age=31536000, immutable'); bucket().openDownloadStream(id).pipe(res); });
+export const deleteFile=asyncHandler(async(req,res)=>{ await bucket().delete(new mongoose.Types.ObjectId(req.params.id)); res.json({message:'File deleted'}); });
