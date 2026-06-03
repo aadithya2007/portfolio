@@ -1,0 +1,4 @@
+import jwt from'jsonwebtoken';import User from'../models/User.js';
+const sign=(id)=>jwt.sign({id},process.env.JWT_SECRET,{expiresIn:process.env.JWT_EXPIRES_IN||'7d'});
+export async function register(req,res){const count=await User.countDocuments();if(count>0)return res.status(403).json({message:'Admin already exists'});const user=await User.create(req.body);res.status(201).json({token:sign(user._id),user:{id:user._id,name:user.name,email:user.email,role:user.role}})}
+export async function login(req,res){const{email,password}=req.body;const user=await User.findOne({email}).select('+password');if(!user||!(await user.comparePassword(password)))return res.status(401).json({message:'Invalid credentials'});res.json({token:sign(user._id),user:{id:user._id,name:user.name,email:user.email,role:user.role}})}
