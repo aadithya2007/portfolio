@@ -1,0 +1,2 @@
+import{Router}from'express';import{protect}from'../middleware/auth.js';import{createCrud}from'../controllers/crudController.js';
+export function resourceRoutes(Model,{slug=false,publicCreate=false,protectedList=false}={}){const c=createCrud(Model);const r=Router();r.get('/',protectedList?protect:(_req,_res,next)=>next(),c.list);if(slug)r.get('/:slug',c.getBySlug);r.post('/',publicCreate?(_req,_res,next)=>next():protect,c.create);r.put('/:id',protect,c.update);r.delete('/:id',protect,c.remove);return r;}

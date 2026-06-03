@@ -1,0 +1,2 @@
+import { useEffect, useState } from 'react';
+export function useResource(fetcher,fallback=[]){const [data,setData]=useState(fallback);const [loading,setLoading]=useState(true);const [error,setError]=useState('');useEffect(()=>{let active=true;setLoading(true);fetcher().then((res)=>{if(active)setData(Array.isArray(res)?res:res.items||res.data||fallback);}).catch((err)=>{setError(err.message);setData(fallback);}).finally(()=>active&&setLoading(false));return()=>{active=false};},[]);return{data,loading,error,setData};}

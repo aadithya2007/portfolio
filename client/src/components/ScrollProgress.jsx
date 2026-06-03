@@ -1,0 +1,2 @@
+import{useEffect,useState}from'react';
+export default function ScrollProgress(){const[w,setW]=useState(0);useEffect(()=>{const on=()=>{const h=document.documentElement;setW((h.scrollTop/(h.scrollHeight-h.clientHeight))*100)};on();addEventListener('scroll',on);return()=>removeEventListener('scroll',on)},[]);return <div className="fixed left-0 top-0 z-50 h-1 bg-gold shadow-[0_0_20px_#FCA311]" style={{width:`${w}%`}}/>}
